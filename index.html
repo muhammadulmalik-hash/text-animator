@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Type a word, watch it stay highlighted while newspaper pages cut around it. Unlimited free video exports, no signup, no watermark.">
+<meta name="description" content="Make a text video in 3 steps: type your words, pick a style, download. Unlimited free downloads, no signup, no watermark.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;650;750;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@ font-size:.88rem;padding:9px 14px}
 nav{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.92);backdrop-filter:blur(14px);
 border-bottom:1px solid var(--line)}
 .navin{max-width:1280px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;gap:26px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.18rem;letter-spacing:-.03em;
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:900;font-size:1.18rem;letter-spacing:-.03em;
 background:none;border:0;padding:0;color:var(--ink)}
 .logoMark{width:30px;height:30px;border-radius:8px;background:var(--lime);color:var(--lime-ink);
 display:flex;align-items:center;justify-content:center;font-size:1rem;transform:rotate(-4deg)}
@@ -75,7 +75,6 @@ canvas#stage{display:block;width:100%;height:auto;background:#f4ecd9}
 .heroStats div+div{border-left:1px solid var(--line)}
 .heroStats b{display:block;color:var(--lime);font-size:1.65rem;letter-spacing:-.03em}
 .heroStats span{color:var(--muted);font-size:.86rem}
-.heroExport{width:100%;margin-top:16px;min-height:54px;font-size:1.02rem;border-radius:14px}
 .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;
 display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;color:#cfcfc6;font-weight:700;font-size:.95rem}
 .strip span b{color:var(--lime)}
@@ -245,7 +244,6 @@ h3.sec{font-size:1.08rem;margin:0 0 12px;letter-spacing:-.01em}
 .hero{padding:18px 0 40px}
 .heroGrid{grid-template-columns:1fr;grid-template-areas:"preview" "form" "top";gap:16px}
 .heroStats{display:none}
-.heroExport{margin-top:12px}
 .hero h1{font-size:clamp(2.55rem,11.5vw,3.6rem)}
 .heroSub{margin-top:16px;font-size:1.05rem}
 .eyebrow{margin-bottom:14px}
@@ -272,65 +270,240 @@ section.block{padding:58px 0 4px}
 .strip{justify-content:flex-start;gap:8px 16px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gcard .thumb,.fx .thumb{transition:none}}
+
+/* ---------- simple 3-step mode ---------- */
+.modeToggle{display:flex;background:var(--input);border:1.5px solid #2c2c2a;border-radius:999px;
+padding:3px;gap:3px;margin-left:auto}
+.modeToggle button{border:0;background:transparent;border-radius:999px;font-weight:800;
+min-height:38px;padding:6px 16px;color:var(--muted)}
+.modeToggle button[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink)}
+.navStart{margin-left:12px}
+.simpleTool{position:relative;padding:46px 0 34px;overflow:hidden}
+.simpleTool:before{content:"";position:absolute;right:-180px;top:30px;width:760px;height:760px;
+border-radius:50%;border:1px solid rgba(198,245,46,.16);
+box-shadow:0 0 0 70px rgba(198,245,46,.025),0 0 0 150px rgba(198,245,46,.018);pointer-events:none}
+.simpleTool .wrap{position:relative}
+.stepDots{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px;padding:0;list-style:none}
+.stepDots span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+background:var(--panel);color:var(--muted);border-radius:999px;padding:7px 15px 7px 8px;
+font-weight:750;font-size:.93rem}
+.stepDots b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#2a2a28;
+color:var(--ink);align-items:center;justify-content:center;font-size:.85rem}
+.stepDots span.on{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.stepDots span.on b{background:var(--lime-ink);color:var(--lime)}
+.stepGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px 56px;align-items:center}
+.stepPreview{justify-self:center;width:min(100%,380px)}
+.simpleTool h1{font-size:clamp(2.6rem,5.4vw,4.4rem);font-weight:900}
+.simpleTool h1 .lime{color:var(--lime)}
+.simpleSub{font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.5;color:#d8d8d0;max-width:540px;margin:20px 0 0}
+.bigLabel{display:block;font-size:1.08rem;font-weight:850;margin:30px 0 10px}
+#simpleWord{font-size:1.5rem;font-weight:850;padding:18px;border-radius:16px;border:2px solid #383836}
+#simpleWord:focus{border-color:var(--lime);outline:none}
+#simpleWord::placeholder{color:#8b8b84;font-weight:650}
+.freeLine{color:var(--muted);margin:14px 2px 0;font-size:.98rem}
+.freeLine b{color:var(--lime)}
+.stepHead h2{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:900}
+.stepHead p{color:var(--muted);font-size:1.08rem;line-height:1.55;margin:14px 0 0;max-width:660px}
+.wordChip{display:inline-flex;gap:12px;align-items:center;margin-top:20px;background:var(--panel2);
+border:1px solid var(--line);border-radius:999px;padding:9px 9px 9px 18px;font-weight:850;
+max-width:100%}
+.wordChip .w{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wordChip button{background:var(--lime);color:var(--lime-ink);border:0;border-radius:999px;
+font-weight:850;padding:8px 15px;min-height:40px;flex:0 0 auto}
+.styleGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 18px;margin-top:28px}
+.styleCard{background:none;border:0;padding:0;text-align:left;color:var(--ink);min-height:0}
+.styleCard .thumb{display:block;position:relative;border-radius:16px;overflow:hidden;
+border:3px solid #262624;background:#181818;transition:border-color .2s}
+.styleCard:hover .thumb{border-color:rgba(198,245,46,.55)}
+.styleCard.sel .thumb{border-color:var(--lime)}
+.styleCard canvas{width:100%;height:auto;display:block}
+.styleCard .picked{position:absolute;top:10px;right:10px;background:var(--lime);
+color:var(--lime-ink);font-weight:900;border-radius:999px;padding:5px 12px;font-size:.83rem;display:none}
+.styleCard.sel .picked{display:block}
+.styleCard h3{font-size:1.13rem;margin:13px 0 5px}
+.styleCard p{color:var(--muted);line-height:1.45;margin:0;font-size:.94rem}
+.seeAll{margin-top:32px;width:100%;min-height:60px;font-size:1.06rem;border-radius:15px}
+.dlSummary{display:flex;flex-wrap:wrap;gap:8px}
+.dlSummary span{border:1px solid var(--line);background:var(--panel);border-radius:999px;
+padding:9px 15px;font-weight:700;font-size:.93rem;color:#dcdcd2}
+.dlSummary span:first-child{border-color:var(--lime);color:var(--lime)}
+.moreOpts{margin-top:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.moreOpts summary{cursor:pointer;font-weight:850;font-size:1.06rem;padding:19px;list-style:none}
+.moreOpts summary::-webkit-details-marker{display:none}
+.moreOpts summary:after{content:"+";float:right;color:var(--lime);font-size:1.4rem;line-height:1}
+.moreOpts[open] summary:after{content:"–"}
+.moreBody{padding:2px 19px 19px}
+.linkBtn{background:none;border:0;color:var(--lime);font-weight:800;padding:6px 0;font-size:.98rem}
+.actionBar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(5,5,5,.94);
+backdrop-filter:blur(14px);border-top:1px solid var(--line);
+padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.actionBar .barIn{max-width:760px;margin:0 auto;display:flex;gap:10px}
+.actionBar .primary{flex:1;min-height:58px;font-size:1.13rem;border-radius:15px}
+.actionBar .back{min-height:58px;border-radius:15px;padding:10px 18px;white-space:nowrap}
+.actionBar[hidden]{display:none}
+body[data-view="home"][data-step="2"] .simpleTool,
+body[data-view="home"][data-step="3"] .simpleTool{padding-bottom:132px}
+#editorBar{display:none}
+.secNum{font-size:1.04rem;font-weight:900;letter-spacing:-.01em;margin:28px 0 12px}
+.secNum .n{display:inline-flex;width:27px;height:27px;border-radius:50%;background:var(--lime);
+color:var(--lime-ink);align-items:center;justify-content:center;font-size:.92rem;
+margin-right:10px;vertical-align:-7px}
+.fxGuide{display:none;margin:0 0 14px;padding:13px 15px;border-radius:12px;
+background:rgba(198,245,46,.09);border:1px solid rgba(198,245,46,.42);
+font-weight:650;line-height:1.55;font-size:.96rem}
+.fxGuide.show{display:block}
+.fxGuide b{color:var(--lime)}
+@media (max-width:1020px){.styleGrid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:820px){
+.navStart{display:none}
+.simpleTool{padding:20px 0 28px}
+.stepDots{margin-bottom:18px}
+.stepDots span{font-size:.85rem;padding:6px 12px 6px 7px}
+.stepGrid{grid-template-columns:1fr;gap:20px}
+.stepPreview{width:min(58vw,280px)}
+.simpleTool h1{font-size:clamp(2.05rem,9.6vw,2.9rem)}
+.simpleSub{margin-top:14px}
+.bigLabel{margin-top:22px}
+#simpleWord{font-size:1.3rem;padding:16px}
+.styleGrid{grid-template-columns:repeat(2,1fr);gap:20px 14px}
+.step3Preview{position:sticky;top:66px;z-index:20}
+.editorGrid{gap:16px;padding-top:14px}
+.editorPreview{position:sticky;top:54px;z-index:30;width:auto;margin:0;background:var(--bg);
+padding:10px 0 12px;display:grid;grid-template-columns:100px 1fr;column-gap:14px;
+align-items:start;border-bottom:1px solid var(--line)}
+#editorSlot{grid-row:1/span 3}
+.editorPreview .canvasWrap{border-radius:15px}
+.effectChip{margin-top:2px}
+.transport{margin-top:8px;flex-wrap:wrap}
+#scrub{order:3;flex-basis:100%}
+.editorPreview .check{padding:4px 0;min-height:38px}
+body[data-view="editor"]{padding-bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body[data-view="editor"] #editorBar{display:block}
+}
+@media (max-width:480px){
+.modeToggle button{padding:6px 11px}
+.logo{font-size:.98rem;gap:7px}
+.navin{gap:12px}
+.actionBar .back{padding:10px 13px}
+}
 </style>
 </head>
 <body>
-<div class="topstrip">Unlimited exports, <b>free forever</b> — no signup, no watermark, no export limit.</div>
+<div class="topstrip">Unlimited downloads, <b>free forever</b> — no signup, no watermark, no limit.</div>
 <nav><div class="navin">
-  <button class="logo" type="button" data-view="home"><span class="logoMark">✂</span>Text Animator</button>
+  <button class="logo" type="button" id="logoBtn"><span class="logoMark">✂</span>Text Animator</button>
   <div class="navlinks">
-    <button type="button" data-view="home" data-scroll="effects">Text Match Cut</button>
-    <button type="button" data-view="studio">Studio</button>
-    <button type="button" data-view="home" data-scroll="kinetic">Kinetic typography</button>
-    <button type="button" data-view="home" data-scroll="templates">Templates</button>
-    <button type="button" data-view="home" data-scroll="pricing">Pricing</button>
+    <button type="button" data-view="studio">All styles</button>
+    <button type="button" data-view="home" data-scroll="kinetic">Moving text</button>
+    <button type="button" data-view="home" data-scroll="templates">Ready-made videos</button>
   </div>
-  <button class="btn primary small" type="button" data-view="editor" style="margin-left:auto">Start creating</button>
+  <div class="modeToggle" role="group" aria-label="Mode">
+    <button type="button" id="modeSimple" aria-pressed="true">Simple</button>
+    <button type="button" id="modeAdvanced" aria-pressed="false">Advanced</button>
+  </div>
+  <button class="btn primary small navStart" type="button" data-simple-start>Start creating</button>
 </div></nav>
 
 <main>
 <!-- ================= HOME ================= -->
 <section id="view-home">
-  <div class="hero"><div class="wrap heroGrid">
-    <div class="heroTop">
-      <p class="eyebrow">FOR CREATORS, TEACHERS &amp; BRANDS</p>
-      <h1>Text Animator<span class="lime">Text Match Cut</span></h1>
-      <p class="heroSub">Type a word and watch it stay highlighted while real newspaper
-        pages cut around it — then export the video, free, as many times as you like.</p>
-    </div>
-    <div class="heroPreview">
-      <div id="heroSlot"></div>
-      <div class="heroStats">
-        <div><b id="statFx">278</b><span>effects</span></div>
-        <div><b>1080p</b><span>exports</span></div>
-        <div><b>₦0</b><span>forever</span></div>
+  <div class="simpleTool" id="simpleTool"><div class="wrap">
+    <p class="stepDots" aria-label="Progress">
+      <span data-dot="1" class="on"><b>1</b> Type your words</span>
+      <span data-dot="2"><b>2</b> Pick a style</span>
+      <span data-dot="3"><b>3</b> Download</span>
+    </p>
+
+    <div id="step1">
+      <div class="stepGrid">
+        <div>
+          <h1>Make a text video <span class="lime">in 3 steps.</span></h1>
+          <p class="simpleSub">Type your words, pick a style, download the video.
+            Free forever — no signup, no watermark.</p>
+          <label class="bigLabel" for="simpleWord">1. Type your words</label>
+          <input type="text" id="simpleWord" maxlength="60" autocomplete="off"
+            placeholder="e.g. JAMB" aria-label="Type your words">
+          <p class="freeLine"><b>Free &amp; unlimited.</b> Watch the preview change as you type,
+            then tap Continue.</p>
+        </div>
+        <div class="stepPreview"><div id="simpleSlot1"></div></div>
       </div>
-      <button class="btn primary heroExport" id="heroExport" type="button">Export this video ↓</button>
     </div>
-    <div class="heroForm">
-      <div class="wordRow">
-        <input type="text" id="heroWord" maxlength="60" value="JAMB" aria-label="Type a word"
-          placeholder="Type a word">
-        <button class="btn primary" id="heroGo" type="button">Animate my text →</button>
+
+    <div id="step2" hidden>
+      <div class="stepHead">
+        <h2>2. Pick a style</h2>
+        <p>Tap a style to use it with your words. These are the popular ones —
+          there are 278 in total.</p>
+        <span class="wordChip"><span class="w">“<span id="step2Word">JAMB</span>”</span>
+          <button type="button" id="editWordsBtn">Edit words</button></span>
       </div>
-      <p class="micro">Unlimited exports · No watermark · No signup · No credit card</p>
-      <button class="browseLink" type="button" data-view="studio">Browse all effects <span>↗</span></button>
+      <div class="styleGrid" id="styleGrid"></div>
+      <button class="btn seeAll" type="button" id="seeAllBtn">See all 278 styles →</button>
+    </div>
+
+    <div id="step3" hidden>
+      <div class="stepHead">
+        <h2>3. Download your video</h2>
+        <p>Ready when you are — tap the big Download button below and it saves
+          straight to your device.</p>
+      </div>
+      <div class="stepGrid" style="margin-top:26px;align-items:start">
+        <div class="stepPreview step3Preview"><div id="simpleSlot3"></div></div>
+        <div>
+          <div class="dlSummary" id="dlSummary"></div>
+          <div class="status" id="simpleStatus" role="status"></div>
+          <div class="progressTrack" id="simpleProgressTrack"><div class="progressFill" id="simpleProgressFill"></div></div>
+          <button class="btn danger small mt8" id="simpleCancelBtn" type="button" style="display:none">Cancel download</button>
+          <details class="moreOpts" id="moreOpts">
+            <summary>More options</summary>
+            <div class="moreBody">
+              <label class="flabel">Video shape</label>
+              <div class="seg" id="simpleAspectSeg" role="group" aria-label="Video shape">
+                <button type="button" data-aspect="9:16" aria-pressed="true">9:16 Tall</button>
+                <button type="button" data-aspect="1:1" aria-pressed="false">1:1 Square</button>
+                <button type="button" data-aspect="16:9" aria-pressed="false">16:9 Wide</button>
+              </div>
+              <div class="grid2 mt">
+                <div><label class="flabel" for="simpleQuality">Quality</label>
+                  <select id="simpleQuality">
+                    <option value="720" selected>720p — fast</option>
+                    <option value="1080">1080p — sharp</option>
+                  </select></div>
+                <div><label class="flabel" for="simpleFormat">File type</label>
+                  <select id="simpleFormat"></select></div>
+              </div>
+              <label class="check"><input type="checkbox" id="simpleSound" checked aria-label="Paper-flip sound">
+                Paper-flip sound</label>
+              <div class="row mt8">
+                <button class="btn" id="simplePngBtn" type="button">Save a PNG picture</button>
+                <button class="btn" id="simpleAdvancedBtn" type="button">Storyboard, brand &amp; project →</button>
+              </div>
+            </div>
+          </details>
+          <p class="hint mt">Want several scenes in one video, your logo, or captions?
+            <button class="linkBtn" id="advancedLink" type="button">Open the advanced editor →</button></p>
+          <p class="hint"><button class="linkBtn" id="startAgainBtn" type="button">Start a new video</button></p>
+        </div>
+      </div>
     </div>
   </div></div>
 
+  <div id="homeBelow">
   <div class="wrap"><div class="strip">
     <span><b>9:16</b> TikTok &amp; Reels</span><span><b>1:1</b> Feed posts</span>
-    <span><b>16:9</b> YouTube</span><span><b>MP4</b> + PNG export</span>
-    <span><b>Multi-scene</b> storyboards</span><span><b>Brand kit</b> built in</span>
+    <span><b>16:9</b> YouTube</span><span><b>MP4</b> + PNG download</span>
+    <span><b>278</b> styles</span><span><b>Paper-flip</b> sound</span>
+    <span><b>No</b> watermark</span>
   </div></div>
 
   <section class="block wrap" id="effects">
     <p class="kicker">A few good places to start</p>
-    <h2>Paper animation effects</h2>
+    <h2>Paper styles</h2>
     <p class="lede">Scenes for your next edit. Add your words, photos and colours — tap any
-      preview to open it in the editor.</p>
+      preview to open it in the advanced editor.</p>
     <div class="gallery" id="homeGallery"></div>
-    <p class="mt"><button class="btn primary" type="button" data-view="studio">Open the Studio →</button></p>
+    <p class="mt"><button class="btn primary" type="button" data-view="studio">See all 278 styles →</button></p>
   </section>
 
   <section class="block wrap">
@@ -338,7 +511,7 @@ section.block{padding:58px 0 4px}
       <div class="panel">
         <p class="kicker">Editor compatibility</p>
         <h3>Use your animation in a video editor</h3>
-        <p>Export in the same aspect ratio as your project, then import the downloaded MP4
+        <p>Download in the same shape as your project, then import the MP4
           as a clip. Want a change? Edit it here and export again — it costs nothing.</p>
         <div class="chipRow">
           <button type="button" data-editor-app="CapCut">CapCut →</button>
@@ -365,15 +538,15 @@ section.block{padding:58px 0 4px}
 
   <section class="block wrap" id="kinetic">
     <p class="kicker">Words with personality</p>
-    <h2>Kinetic typography</h2>
-    <p class="lede">Punchy moving type for hooks, promos and titles. Add your words and colours.</p>
+    <h2>Moving text</h2>
+    <p class="lede">Punchy moving words for hooks, promos and titles. Add your words and colours.</p>
     <div class="gallery" id="kineticGallery"></div>
     <p class="mt"><button class="btn" type="button" data-view="studio" data-cat="Kinetic">
-      Explore all kinetic effects →</button></p>
+      See all moving-text styles →</button></p>
   </section>
 
   <section class="block wrap" id="templates">
-    <p class="kicker">Made for real work</p>
+    <p class="kicker">Ready-made videos</p>
     <h2>Three ways to tell a story</h2>
     <p class="lede">From a one-word hook to a full multi-scene promo — in one export.</p>
     <div class="stories">
@@ -382,27 +555,29 @@ section.block{padding:58px 0 4px}
           pages flip around it — an instant hook for Shorts, Reels and TikTok.</p>
         <button type="button" data-open-effect="match">Try the match cut →</button></div>
       <div class="story"><h3>Chain scenes into one promo</h3>
-        <p>Most tools export single clips. Here you storyboard a whole sequence — hook,
-          proof, call to action — and export it as one finished video.</p>
+        <p>Most tools give you single clips. Here you chain a whole sequence — hook,
+          proof, call to action — and download it as one finished video.</p>
         <button type="button" data-template="0">Load the JAMB promo →</button></div>
       <div class="story"><h3>Put your brand on every frame</h3>
         <p>Add your logo, colours and a caption line once. Safe-zone guides keep your text
           clear of TikTok and Reels buttons on every export.</p>
-        <button type="button" data-view="editor" data-tab="style">Set up your brand kit →</button></div>
+        <button type="button" data-view="editor" data-tab="style">Add your logo &amp; colours →</button></div>
     </div>
   </section>
 
   <section class="block wrap">
     <p class="kicker">How it works</p>
     <h2>Word in. Video out.</h2>
-    <p class="lede">No timeline, no keyframes, no account. Three steps, under a minute.</p>
+    <p class="lede">No timeline, no keyframes, no account. The same three steps as the tool above.</p>
     <div class="steps">
-      <div class="step"><div class="n">01</div><h3>Type your word</h3>
-        <p>One word or a short headline. Pick an effect and watch it animate live.</p></div>
-      <div class="step"><div class="n">02</div><h3>Make it yours</h3>
-        <p>Highlight colour, speed, format, photos, logo, captions and sound.</p></div>
-      <div class="step"><div class="n">03</div><h3>Export unlimited</h3>
-        <p>Download MP4 at 720p or 1080p, or a PNG still. Again and again, free.</p></div>
+      <div class="step"><div class="n">01</div><h3>Type your words</h3>
+        <p>One word or a short headline. The preview updates as you type.</p></div>
+      <div class="step"><div class="n">02</div><h3>Pick a style</h3>
+        <p>Start with the 12 popular styles, or browse all 278 — newspaper match cuts,
+          moving text, quizzes, charts and more.</p></div>
+      <div class="step"><div class="n">03</div><h3>Download free</h3>
+        <p>MP4 at 720p or 1080p, or a PNG picture. Again and again, free —
+          no signup, no watermark.</p></div>
     </div>
   </section>
 
@@ -410,29 +585,29 @@ section.block{padding:58px 0 4px}
     <p class="kicker">Pricing</p>
     <h2>Export plans</h2>
     <p class="lede">One plan. Everything included. The catch other tools have — a paywall
-      after your first export — is the part we removed.</p>
+      after your first download — is the part we removed.</p>
     <div class="pricing">
       <div class="priceCard ours">
         <div class="plan">Text Animator</div>
         <div class="price">₦0 <small>/ forever</small></div>
         <ul>
-          <li>Unlimited video exports, 720p &amp; 1080p</li>
-          <li>All effects, templates and storyboard scenes</li>
+          <li>Unlimited video downloads, 720p &amp; 1080p</li>
+          <li>All 278 styles and ready-made videos</li>
           <li>No watermark, no signup, no credit card</li>
-          <li>Brand kit, captions, sounds and project files</li>
+          <li>Logo &amp; colours, captions, sounds and project files</li>
         </ul>
-        <button class="btn primary" type="button" data-view="editor">Start creating — free</button>
+        <button class="btn primary" type="button" data-simple-start>Start creating — free</button>
       </div>
       <div class="priceCard them">
         <div class="plan">Typical paper-animation tools</div>
         <div class="price">$4.99 <small>/ month</small></div>
         <ul>
-          <li>One free export, then a paywall</li>
+          <li>One free download, then a paywall</li>
           <li>Account required before you can download</li>
           <li>Single clips only — stitch scenes yourself</li>
           <li>Best effects locked behind the paid plan</li>
         </ul>
-        <button class="btn ghost" type="button" data-view="studio">See what you get here instead</button>
+        <button class="btn ghost" type="button" data-view="studio">Browse all 278 styles</button>
       </div>
     </div>
   </section>
@@ -442,34 +617,37 @@ section.block{padding:58px 0 4px}
     <h2>Common questions</h2>
     <p class="lede">Everything happens in your browser — your words and photos never leave your device.</p>
     <details><summary>Is it really unlimited and free?</summary>
-      <p>Yes. There is no account, no export counter and no watermark. Export at 720p or
+      <p>Yes. There is no account, no download counter and no watermark. Download at 720p or
         1080p as many times as you need.</p></details>
     <details><summary>What format do I get?</summary>
       <p>MP4 where your browser supports it (best for TikTok, Reels, Shorts and WhatsApp),
-        otherwise WebM — plus PNG snapshots of any frame. Choose 9:16, 1:1 or 16:9 before exporting.</p></details>
+        otherwise WebM — plus PNG pictures of any frame. Choose tall 9:16, square 1:1 or
+        wide 16:9 in More options before downloading.</p></details>
     <details><summary>Can I use it in CapCut or Premiere?</summary>
-      <p>Yes — export in your project's aspect ratio and import the file as a clip.
-        To change the animation, edit it here and export again.</p></details>
+      <p>Yes — download in your project's shape and import the file as a clip.
+        To change the animation, edit it here and download again.</p></details>
     <details><summary>Can I make a longer video with several scenes?</summary>
-      <p>Yes. The storyboard chains scenes — each with its own text, effect and length —
-        into one exported video. Batch-paste a list of words to build scenes fast.</p></details>
+      <p>Yes — switch to Advanced at the top. The storyboard chains scenes, each with its
+        own words, style and length, into one video. You can also paste a list of words
+        to build scenes fast.</p></details>
     <details><summary>Where do my photos and audio go?</summary>
       <p>Nowhere. Uploads are read on your device and drawn into the animation locally.
         Project files save your setup so you can reopen it later.</p></details>
   </section>
+</div>
 </section>
 
-<!-- ================= STUDIO ================= -->
+<!-- ================= ALL STYLES ================= -->
 <section id="view-studio" hidden>
   <div class="wrap">
     <div class="viewHead">
-      <button class="backBtn" type="button" data-view="home">← Home</button>
-      <h2>The <span class="lime">Studio</span></h2>
-      <p class="lede">Every effect, searchable. Hover or tap a preview to see it move —
-        tap to open it in the editor with your word.</p>
+      <button class="backBtn" type="button" id="studioBack">← Back</button>
+      <h2>All <span class="lime">styles</span></h2>
+      <p class="lede">Every style, searchable. Hover or tap a preview to see it move —
+        tap one to use it with your words.</p>
     </div>
-    <input type="search" id="fxSearch" placeholder="Search effects… e.g. newspaper, quiz, neon"
-      aria-label="Search effects">
+    <input type="search" id="fxSearch" placeholder="Search styles… e.g. newspaper, quiz, neon"
+      aria-label="Search styles">
     <div class="chips" id="fxCats"></div>
     <div class="fxGrid" id="fxGrid"></div>
     <p class="hint mt" id="fxCount"></p>
@@ -480,7 +658,8 @@ section.block{padding:58px 0 4px}
 <section id="view-editor" hidden>
   <div class="wrap">
     <div class="viewHead" style="padding-bottom:0">
-      <button class="backBtn" type="button" data-view="studio">← All effects</button>
+      <button class="backBtn" type="button" data-view="studio">← All styles</button>
+      <button class="backBtn" type="button" id="editorSimpleBtn" style="float:right">Simple mode</button>
       <h2 id="editorTitle">Text Match Cut</h2>
     </div>
     <div class="editorGrid">
@@ -494,20 +673,23 @@ section.block{padding:58px 0 4px}
           <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Scrub timeline">
           <span class="time" id="timeLabel">0.0 / 6.0s</span>
         </div>
-        <label class="check"><input type="checkbox" id="loopChk" checked> Loop playback</label>
+        <label class="check"><input type="checkbox" id="loopChk" checked aria-label="Loop playback"> Loop playback</label>
       </div>
 
       <div class="controls">
         <h3>Make it yours</h3>
-        <p class="sub">Your word, highlight and speed — that is all a match cut needs.
-          Everything else lives in the panels below.</p>
-        <label class="flabel" for="mainText">Your word / headline</label>
+        <p class="sub">Change the words, colours and speed, then download.
+          Free, as many times as you like.</p>
+        <h4 class="secNum"><span class="n">1</span>Your words</h4>
+        <div class="fxGuide" id="fxGuide" role="note"></div>
+        <label class="flabel" for="mainText">Headline</label>
         <textarea id="mainText" rows="2" maxlength="140">JAMB</textarea>
         <div class="warn" id="readWarn" role="status"></div>
-        <label class="flabel mt" for="subText">Subtitle / answer / second line</label>
-        <input type="text" id="subText" maxlength="120" value="Practice. Pass. Proceed.">
+        <label class="flabel mt" for="subText">Second line / answer (optional)</label>
+        <input type="text" id="subText" maxlength="120" placeholder="e.g. Practice. Pass. Proceed.">
 
-        <label class="flabel mt">Highlight colour</label>
+        <h4 class="secNum"><span class="n">2</span>Look &amp; speed</h4>
+        <label class="flabel">Highlight colour</label>
         <div class="swatchesRow" id="hlSwatches">
           <button type="button" class="swatch" data-hl="#ffd23f" style="background:#ffd23f" aria-label="Yellow highlight"></button>
           <button type="button" class="swatch" data-hl="#c6f52e" style="background:#c6f52e" aria-label="Lime highlight"></button>
@@ -526,60 +708,61 @@ section.block{padding:58px 0 4px}
             <input type="range" id="sizeRange" min="0.55" max="1.6" step="0.05" value="1"></div>
         </div>
 
-        <div class="grid2 mt">
-          <div><label class="flabel">Format</label>
+        <h4 class="secNum"><span class="n">3</span>Download</h4>
+        <div class="grid2">
+          <div><label class="flabel">Video shape</label>
             <div class="seg" id="aspectSeg" role="group" aria-label="Aspect ratio">
               <button type="button" data-aspect="9:16" aria-pressed="true">9:16</button>
               <button type="button" data-aspect="1:1" aria-pressed="false">1:1</button>
               <button type="button" data-aspect="16:9" aria-pressed="false">16:9</button>
             </div></div>
-          <div><label class="flabel" for="qualitySel">Export quality</label>
+          <div><label class="flabel" for="qualitySel">Quality</label>
             <select id="qualitySel">
               <option value="720" selected>720p — fast</option>
               <option value="1080">1080p — sharp</option>
             </select></div>
         </div>
-        <div class="mt8"><label class="flabel" for="formatSel">Video format</label>
+        <div class="mt8"><label class="flabel" for="formatSel">File type</label>
           <select id="formatSel"></select></div>
 
         <div class="exportRow">
-          <button class="btn primary" id="exportBtn" type="button">Export video ↓</button>
-          <button class="btn" id="pngBtn" type="button">PNG snapshot</button>
+          <button class="btn primary" id="exportBtn" type="button">Download video ↓</button>
+          <button class="btn" id="pngBtn" type="button">PNG picture</button>
         </div>
         <div class="status" id="status" role="status"></div>
         <div class="progressTrack" id="progressTrack"><div class="progressFill" id="progressFill"></div></div>
-        <button class="btn danger small mt8" id="cancelExportBtn" type="button" style="display:none">Cancel export</button>
-        <p class="hint mt8">Export records the full storyboard in your browser
-          (720×1280 or 1080×1920 for vertical). Keep this tab in front while it renders.</p>
+        <button class="btn danger small mt8" id="cancelExportBtn" type="button" style="display:none">Cancel download</button>
+        <p class="hint mt8">Downloads the whole video — all scenes — right in your browser
+          (720×1280 or 1080×1920 for tall videos). Keep this tab in front while it renders.</p>
         <div class="row mt8">
           <button class="btn small" id="surpriseBtn" type="button">Surprise me</button>
           <button class="btn small" id="saveTopBtn" type="button">Save project</button>
-          <button class="btn small" type="button" data-view="studio">Change effect</button>
+          <button class="btn small" type="button" data-view="studio">Change style</button>
         </div>
       </div>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Advanced panels">
-      <button type="button" data-tab="scenes" aria-pressed="true">Storyboard &amp; templates</button>
+      <button type="button" data-tab="scenes" aria-pressed="true">Storyboard &amp; ready-made videos</button>
       <button type="button" data-tab="style" aria-pressed="false">Style, brand &amp; sound</button>
       <button type="button" data-tab="project" aria-pressed="false">Project</button>
     </div>
 
     <section class="card tabPanel show" id="panel-scenes">
       <h2 class="panelTitle">Storyboard</h2>
-      <p class="panelSub">Chain scenes into one video — each with its own text, effect and length.
-        Play and export run the whole story.</p>
+      <p class="panelSub">Chain scenes into one video — each with its own words, style and length.
+        Play and download run the whole story.</p>
       <div class="sceneList" id="sceneList"></div>
       <div class="row mt">
         <button class="btn primary" id="addSceneBtn" type="button">+ Add scene</button>
         <button class="btn" id="playAllBtn" type="button">▶ Play whole story</button>
       </div>
       <hr class="sep">
-      <h3 class="sec">Ready templates</h3>
+      <h3 class="sec">Ready-made videos</h3>
       <div class="tplGrid" id="tplGrid"></div>
       <hr class="sep">
       <h3 class="sec">Batch words</h3>
-      <p class="hint">Paste one word or line per row — each becomes a scene using the current effect.</p>
+      <p class="hint">Paste one word or line per row — each becomes a scene using the current style.</p>
       <textarea id="batchText" rows="5" placeholder="JAMB&#10;WAEC&#10;NECO&#10;Post-UTME"></textarea>
       <div class="row mt8">
         <button class="btn" id="batchAppendBtn" type="button">Append as scenes</button>
@@ -615,12 +798,12 @@ section.block{padding:58px 0 4px}
             <option value="shorts">YouTube Shorts</option>
           </select></div>
       </div>
-      <label class="check"><input type="checkbox" id="captionChk"> Burn a caption line into every scene</label>
+      <label class="check"><input type="checkbox" id="captionChk" aria-label="Burn a caption line into every scene"> Burn a caption line into every scene</label>
       <input type="text" id="captionText" maxlength="90" placeholder="Caption e.g. Admissions open — apply today">
       <hr class="sep">
       <h3 class="sec">Photos &amp; logo</h3>
       <p class="hint">Used by scrapbook, polaroid, magazine, cutout, before/after, phone &amp; browser
-        effects. Images stay on your device.</p>
+        styles. Images stay on your device.</p>
       <div class="grid2">
         <button class="btn fileBtn" type="button">Photo 1 / screenshot
           <input type="file" id="photo1Input" accept="image/*" aria-label="Upload photo 1"></button>
@@ -639,7 +822,7 @@ section.block{padding:58px 0 4px}
       <p class="hint mt8" id="assetStatus">No photos yet — photo effects use a printed halftone scene until you add one.</p>
       <hr class="sep">
       <h3 class="sec">Sound</h3>
-      <label class="check"><input type="checkbox" id="soundChk" checked>
+      <label class="check"><input type="checkbox" id="soundChk" checked aria-label="Sound on">
         Sound on (uncheck to mute)</label>
       <div class="grid2">
         <div><label class="flabel" for="soundStyleSel">Sound style</label>
@@ -660,8 +843,8 @@ section.block{padding:58px 0 4px}
       </div>
       <p class="hint mt8" id="audioStatus">Paper Flip plays one thin-page flip
         exactly when the page switches, with silence in between — following your
-        cut speed in preview and in the exported video. Uploaded audio also drives
-        the Audio Visualizer effect.</p>
+        cut speed in preview and in the downloaded video. Uploaded audio also drives
+        the Audio Visualizer style.</p>
     </section>
 
     <section class="card tabPanel" id="panel-project">
@@ -692,15 +875,24 @@ section.block{padding:58px 0 4px}
 </section>
 </main>
 
+<div class="actionBar" id="simpleBar" hidden><div class="barIn">
+  <button class="btn back" id="barBack" type="button" hidden>← Back</button>
+  <button class="btn primary" id="barPrimary" type="button">Continue →</button>
+</div></div>
+<div class="actionBar" id="editorBar"><div class="barIn">
+  <button class="btn back" id="editorBarPng" type="button">PNG</button>
+  <button class="btn primary" id="editorBarDownload" type="button">Download video ↓</button>
+</div></div>
+
 <footer><div class="wrap footGrid">
   <div>
     <div class="big">Text<span>Animator</span></div>
     <p>Paper-style text animation, free and unlimited.<br>Made in your browser — nothing is uploaded.</p>
   </div>
   <div class="chipRow">
-    <button type="button" data-view="studio">Studio</button>
-    <button type="button" data-view="editor">Editor</button>
-    <button type="button" data-view="home" data-scroll="pricing">Pricing</button>
+    <button type="button" data-simple-start>Start creating</button>
+    <button type="button" data-view="studio">All styles</button>
+    <button type="button" data-view="editor">Advanced editor</button>
   </div>
 </div></footer>
 <div id="stageHome" hidden>
@@ -877,7 +1069,7 @@ function mkScene(text,sub,effect,duration,speed){
     duration:duration||6,speed:speed||1};
 }
 var S={
-  scenes:[mkScene('JAMB','Practice. Pass. Proceed.','match',6,1)],
+  scenes:[mkScene('JAMB','','match',6,1)],
   sel:0, playhead:0, playing:true, loop:true,
   aspect:'9:16', quality:720, textScale:1, font:'sans',
   colors:Object.assign({},THEMES[0]), themeName:'Newsprint',
@@ -7722,6 +7914,8 @@ var canvas=$('stage'),ctx=canvas.getContext('2d');
 function setStatus(msg,isErr){
   var el=$('status');el.textContent=msg||'';
   el.className='status'+(msg?' show':'')+(isErr?' err':'');
+  var sm=$('simpleStatus');
+  if(sm){sm.textContent=msg||'';sm.className=el.className}
 }
 function download(blob,name){
   var a=document.createElement('a');
@@ -7932,7 +8126,7 @@ function buildCats(){
   $('fxCats').innerHTML='';
   CATS.forEach(function(c){
     var b=document.createElement('button');b.type='button';
-    b.textContent=c+' · '+catCount(c);
+    b.textContent=(c==='Kinetic'?'Moving text':c)+' · '+catCount(c);
     b.setAttribute('aria-pressed',c===fxCat?'true':'false');
     b.onclick=function(){fxCat=c;buildCats();buildFxGrid()};
     $('fxCats').appendChild(b);
@@ -8154,19 +8348,19 @@ function buildFxGrid(){
   var list=EFFECTS.filter(function(e){
     if(fxCat==='★ Favorites'&&!S.favorites[e.id])return false;
     if(fxCat!=='All'&&fxCat!=='★ Favorites'&&e.cat!==fxCat)return false;
-    if(fxQuery&&(e.name+' '+e.cat).toLowerCase().indexOf(fxQuery)<0)return false;
+    if(fxQuery&&(e.name+' '+e.cat+(e.cat==='Kinetic'?' moving text':'')).toLowerCase().indexOf(fxQuery)<0)return false;
     return true;
   });
   list.forEach(function(e){
     var card=document.createElement('button');
     card.type='button';card.className='fx'+(cur().effect===e.id?' sel':'');
     card.dataset.fx=e.id;
-    card.setAttribute('aria-label','Apply effect '+e.name);
+    card.setAttribute('aria-label','Use style '+e.name);
     var thumb=document.createElement('span');thumb.className='thumb';
     var cv=document.createElement('canvas');cv.width=400;cv.height=250;
     thumb.appendChild(cv);
     var nm=document.createElement('span');nm.className='fxName';nm.textContent=e.name;
-    var ct=document.createElement('span');ct.className='fxCat';ct.textContent=e.cat;
+    var ct=document.createElement('span');ct.className='fxCat';ct.textContent=e.cat==='Kinetic'?'Moving text':e.cat;
     card.appendChild(thumb);card.appendChild(nm);card.appendChild(ct);
     var fav=document.createElement('span');
     fav.className='fav'+(S.favorites[e.id]?' on':'');
@@ -8189,8 +8383,8 @@ function buildFxGrid(){
     grid.appendChild(card);
     lazyThumb(cv,e.id);
   });
-  $('fxCount').textContent=list.length+' of '+EFFECTS.length+' effects'+
-    (fxCat==='★ Favorites'&&!list.length?' — tap ♡ on any effect to favorite it.':'');
+  $('fxCount').textContent=list.length+' of '+EFFECTS.length+' styles'+
+    (fxCat==='★ Favorites'&&!list.length?' — tap ♡ on any style to favorite it.':'');
 }
 function markFxSel(){
   document.querySelectorAll('#fxGrid .fx').forEach(function(card){
@@ -8201,6 +8395,8 @@ function applyEffect(id){
   S.playhead=sceneStart(S.sel);S.playing=true;
   ensureAudio();playSound('pop');syncAudioEl();
   updatePlayBtn();markFxSel();renderScenes();updateChip();checkReadability();
+  if(typeof markStyleSel==='function')markStyleSel();
+  if(typeof updateSummary==='function')updateSummary();
 }
 /* ---------- scenes UI ---------- */
 function renderScenes(){
@@ -8255,9 +8451,11 @@ function updateChip(){
   var et=$('editorTitle');if(et)et.textContent=FX[cur().effect].name;
   $('curSceneLabel').textContent='Scene '+(S.sel+1)+' of '+S.scenes.length+
     ' • '+totalDur().toFixed(1)+'s total';
+  if(typeof fxGuideUpdate==='function')fxGuideUpdate();
 }
 function syncEditor(){
   $('mainText').value=cur().text;
+  if(typeof syncSimpleWord==='function')syncSimpleWord();
   $('subText').value=cur().sub;
   $('durRange').value=cur().duration;
   $('durOut').textContent=cur().duration+'s';
@@ -8313,8 +8511,9 @@ function applyTemplate(i){
   if(th){S.colors={bg:th.bg,text:th.text,hl:th.hl,accent:th.accent};
     S.themeName=th.name;syncColors();buildThemes()}
   S.sel=0;S.playhead=0;S.playing=true;ensureAudio();playSound('pop');syncAudioEl();
+  if(typeof markWordsSet==='function')markWordsSet();
   updatePlayBtn();syncEditor();renderScenes();buildFxGrid();
-  setStatus('Template \u201c'+tp.name+'\u201d loaded \u2014 edit any scene, then export.');
+  setStatus('Ready-made video \u201c'+tp.name+'\u201d loaded \u2014 edit any scene, then download.');
 }
 function buildTemplates(){
   var g=$('tplGrid');g.innerHTML='';
@@ -8498,7 +8697,7 @@ function exportVideo(){
   if(S.exporting)return;
   if(typeof MediaRecorder==='undefined'||!canvas.captureStream){
     setStatus('This browser can’t record video in-page. Try Chrome on Android, '+
-      'or use the PNG snapshot below.',true);
+      'or save a PNG picture instead.',true);
     return;
   }
   var choice=$('formatSel').value;
@@ -8506,7 +8705,7 @@ function exportVideo(){
   var mime=supportedMime(kind);
   if(!mime){
     setStatus(kind.toUpperCase()+' recording isn’t supported in this browser — '+
-      'switch the format to Auto/WebM, or export a PNG.',true);
+      'switch the file type to Auto/WebM, or save a PNG picture.',true);
     return;
   }
   ensureAudio();
@@ -8514,8 +8713,10 @@ function exportVideo(){
   S.exporting=true;exportCancel=false;
   var wasPlaying=S.playing;S.playing=false;updatePlayBtn();
   $('exportBtn').disabled=true;
-  $('cancelExportBtn').style.display='';
+  $('barPrimary').disabled=true;$('editorBarDownload').disabled=true;
+  $('cancelExportBtn').style.display='';$('simpleCancelBtn').style.display='';
   $('progressTrack').className='progressTrack show';
+  $('simpleProgressTrack').className='progressTrack show';
   var stream=canvas.captureStream(30);
   var streamDest=null;
   var wantAudio=((S.soundOn&&S.soundStyle!=='none')||!!audioEl.src)&&audioCtx;
@@ -8557,7 +8758,8 @@ function exportVideo(){
       analyser.getByteFrequencyData(data);opts.analyserData=data;
     }
     drawFrame(ctx,canvas.width,canvas.height,S.playhead,opts);
-    $('progressFill').style.width=clamp(elapsed/total*100,0,100)+'%';
+    var pct=clamp(elapsed/total*100,0,100)+'%';
+    $('progressFill').style.width=pct;$('simpleProgressFill').style.width=pct;
     $('timeLabel').textContent=clamp(elapsed,0,total).toFixed(1)+' / '+total.toFixed(1)+'s';
     requestAnimationFrame(step);
   }
@@ -8566,18 +8768,20 @@ function exportVideo(){
     if(streamDest&&masterGain){try{masterGain.disconnect(streamDest)}catch(e){}}
     if(audioEl.src)audioEl.pause();
     $('exportBtn').disabled=false;
-    $('cancelExportBtn').style.display='none';
+    $('barPrimary').disabled=false;$('editorBarDownload').disabled=false;
+    $('cancelExportBtn').style.display='none';$('simpleCancelBtn').style.display='none';
     $('progressTrack').className='progressTrack';
-    $('progressFill').style.width='0%';
+    $('simpleProgressTrack').className='progressTrack';
+    $('progressFill').style.width='0%';$('simpleProgressFill').style.width='0%';
     S.playhead=0;S.playing=wasPlaying;updatePlayBtn();syncAudioEl();
-    if(exportCancel){setStatus('Export cancelled.');return}
+    if(exportCancel){setStatus('Download cancelled.');return}
     if(blob&&blob.size){
       var name=(cur().text.trim().split(/\s+/)[0]||'text-animation')
         .replace(/[^\w-]+/g,'').toLowerCase()||'text-animation';
       download(blob,name+'-animation.'+kind);
       setStatus('Done — your '+kind.toUpperCase()+' ('+canvas.width+'×'+canvas.height+
-        ', no watermark) is downloading. Export as many as you like.');
-    }else setStatus('Recording produced no data in this browser. Try WebM format or the PNG snapshot.',true);
+        ', no watermark) is downloading. Download as many as you like.');
+    }else setStatus('Recording produced no data in this browser. Try WebM file type or a PNG picture.',true);
   }
   requestAnimationFrame(step);
 }
@@ -8585,7 +8789,7 @@ function exportPng(){
   drawFrame(ctx,canvas.width,canvas.height,S.playhead,{exporting:true});
   canvas.toBlob(function(blob){
     if(blob){download(blob,'text-animator-frame.png');
-      setStatus('PNG snapshot saved at '+canvas.width+'×'+canvas.height+'.')}
+      setStatus('PNG picture saved at '+canvas.width+'×'+canvas.height+'.')}
     else setStatus('Couldn’t create the PNG in this browser.',true);
   },'image/png');
 }
@@ -8629,6 +8833,7 @@ function loadProject(p){
   $('soundStyleSel').value=S.soundStyle;
   $('volRange').value=S.volume;
   if(masterGain)masterGain.gain.value=S.volume;
+  if(typeof markWordsSet==='function')markWordsSet();
   applyCanvasSize();syncColors();buildThemes();syncEditor();
   renderScenes();buildFxGrid();updatePlayBtn();syncAudioEl();
 }
@@ -8838,13 +9043,18 @@ var KINETIC_GALLERY=[
 ];
 function showView(view,scrollId){
   currentView=view;
+  document.body.dataset.view=view;
   ['home','studio','editor'].forEach(function(v){
     $('view-'+v).hidden=v!==view;
   });
   var wrap=$('canvasWrap');
-  if(view==='home')$('heroSlot').appendChild(wrap);
+  if(view==='home')
+    $((typeof simpleStep!=='undefined'&&simpleStep===3)?'simpleSlot3':'simpleSlot1')
+      .appendChild(wrap);
   else if(view==='editor')$('editorSlot').appendChild(wrap);
   if(view==='editor')$('editorTitle').textContent=FX[cur().effect].name;
+  if(typeof syncModeToggle==='function')syncModeToggle();
+  if(typeof updateSimpleBar==='function')updateSimpleBar();
   if(scrollId){
     var el=$(scrollId);
     if(el){setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
@@ -8853,6 +9063,11 @@ function showView(view,scrollId){
 }
 function openEffect(id){
   applyEffect(id);
+  if(typeof studioReturnSimple!=='undefined'&&studioReturnSimple){
+    studioReturnSimple=false;
+    showView('home');goStep(3);
+    return;
+  }
   showView('editor');
 }
 var previewAnims=[];
@@ -8900,10 +9115,12 @@ function buildGallery(elId,items){
 function buildHome(){
   buildGallery('homeGallery',GALLERY);
   buildGallery('kineticGallery',KINETIC_GALLERY);
-  $('statFx').textContent=EFFECTS.length;
   document.querySelectorAll('[data-view]').forEach(function(b){
     b.addEventListener('click',function(){
       if(b.dataset.cat){fxCat=b.dataset.cat;buildCats();buildFxGrid()}
+      if(b.dataset.view==='studio'&&typeof studioReturnSimple!=='undefined')
+        studioReturnSimple=false;
+      if(b.dataset.view==='home'&&typeof goStep==='function')goStep(1,true);
       showView(b.dataset.view,b.dataset.scroll);
       if(b.dataset.tab){
         document.querySelectorAll('.tabs button').forEach(function(x){
@@ -8926,31 +9143,11 @@ function buildHome(){
   document.querySelectorAll('[data-editor-app]').forEach(function(b){
     b.addEventListener('click',function(){
       showView('editor');
-      setStatus('Export in your project format, then import the MP4 into '+
+      setStatus('Download in your project shape, then import the MP4 into '+
         b.dataset.editorApp+' as a clip.');
     });
   });
-  /* hero word <-> editor word, live */
-  var hero=$('heroWord');
-  hero.addEventListener('input',function(){
-    cur().text=this.value;$('mainText').value=this.value;
-    renderScenes();checkReadability();
-  });
-  $('mainText').addEventListener('input',function(){hero.value=this.value});
-  $('heroGo').onclick=function(){
-    if(!hero.value.trim()){hero.focus();return}
-    cur().text=hero.value;$('mainText').value=hero.value;
-    if(cur().effect!=='match')applyEffect('match');
-    S.playhead=sceneStart(S.sel);S.playing=true;updatePlayBtn();
-    showView('editor');
-  };
-  hero.addEventListener('keydown',function(e){
-    if(e.key==='Enter')$('heroGo').click();
-  });
-  $('heroExport').onclick=function(){
-    showView('editor');
-    setTimeout(exportVideo,60);
-  };
+  /* simple-mode word wiring lives in the simple script below */
   /* highlight swatches */
   document.querySelectorAll('#hlSwatches .swatch').forEach(function(b){
     b.onclick=function(){
@@ -8970,6 +9167,350 @@ function markSwatches(){
     b.setAttribute('aria-pressed',
       b.dataset.hl.toLowerCase()===S.colors.hl.toLowerCase()?'true':'false')});
 }
+</script>
+<script>
+"use strict";
+/* ---------- simple 3-step mode ---------- */
+var simpleStep=1,studioReturnSimple=false,simpleTouched=false,toolInView=true;
+var EXAMPLES=['JAMB','ADMITTED','SALE TODAY','YOU DID IT','NOW OPEN','WAEC READY'];
+var exIdx=0,exTimer=null;
+var SIMPLE_STYLES=[
+ ['match','Newspaper Match Cut','Your word stays highlighted while newspaper pages flip around it.'],
+ ['pop','Word Pop','One big word pops in. Maximum impact.'],
+ ['bounce','Bounce In','Your words bounce in, playful and loud.'],
+ ['zoom','Zoom Punch','Zooms in hard, like a movie title.'],
+ ['neon','Neon Sign','A glowing sign on a dark wall.'],
+ ['typewriter','Typewriter','Typed out letter by letter on paper.'],
+ ['stamp','Rubber Stamp','Stamped on, like APPROVED.'],
+ ['confetti','Confetti Burst','Celebration confetti everywhere.'],
+ ['sweep','Highlight Sweep','A marker highlights your words.'],
+ ['glitch','Glitch','Digital glitch energy.'],
+ ['ring','Ring Type','Your words spin in a circle.'],
+ ['counter','Number Counter','Counts up to your number — try “5,000 students”.']
+];
+/* inline guidance shown above the editor fields, per style */
+var FX_GUIDE=[
+ [['bars','pie','donutChart','lineChart','rankedBars','statCards','resultSlip',
+   'reportCard','leaderboard','pollResults','invoiceCard','comparisonTable',
+   'progressSteps','timelineMiles','checklistFx','waecTimetable','subjectCards'],
+  '<b>How to fill this in:</b> headline = the title. Second line = the values, '+
+  'separated by commas — e.g. “Maths 80, English 65, Biology 92”.'],
+ [['counter','followerCount','likeCounter','scoreReveal','studyStreak',
+   'reviewStars','nairaTag','transferAlert','priceTag','goalMeter'],
+  '<b>How to fill this in:</b> put the number in the headline — e.g. '+
+  '“5,000 students”. It counts up to it. The second line is optional.'],
+ [['quiz','cbtScreen','dailyQuestion','storyPoll','qnaSticker'],
+  '<b>How to fill this in:</b> headline = the question. Second line = the answer '+
+  '(for multiple choice, list the options separated by commas).'],
+ [['map','busRoute','campusMap','countryMap','journeyStops','riderRoute',
+   'locationRadar','globalLinks','compassRoute'],
+  '<b>How to fill this in:</b> headline = where it starts, second line = where '+
+  'it goes — e.g. “Lagos” and “Abuja”.'],
+ [['scrapbook','polaroid','magazine','cutout','beforeAfter','phone','browser',
+   'polaroidPile','polaroidDrop','photoFan','galleryWall','contactSheet',
+   'photoBooth','photoCarousel','magazineSpread','crumple','laptopMock',
+   'tabletMock','posterWall','billboard'],
+  '<b>Photo style:</b> add your photo under “Style, brand &amp; sound” below. '+
+  'Until then it uses a printed placeholder scene.'],
+ [['match','matchPro','newsZoom','matchBook','matchMag','matchNote','matchCard',
+   'matchExam','matchTextbook','matchNotebook','matchReceipt','matchPoster',
+   'commentMatch'],
+  '<b>Match cut tip:</b> one short word works best — it stays highlighted '+
+  'while the pages change around it.'],
+ [['countdown','radialCountdown','jambCountdown','saleCountdown','stopwatch'],
+  '<b>How to fill this in:</b> put the starting number in the headline — e.g. “10”.'],
+ [['versus'],
+  '<b>How to fill this in:</b> headline like “JAMB vs WAEC” — both sides are '+
+  'picked out automatically.'],
+ [['quote','edQuote','customerReview'],
+  '<b>How to fill this in:</b> headline = the quote, second line = who said it.'],
+ [['lower','profileCard','certificate','gradeBadge','admissionLetter'],
+  '<b>How to fill this in:</b> headline = the name or title, second line = the '+
+  'role or detail under it.']
+];
+function fxGuideUpdate(){
+  var el=$('fxGuide');if(!el)return;
+  var id=cur().effect,msg='';
+  for(var i=0;i<FX_GUIDE.length;i++)
+    if(FX_GUIDE[i][0].indexOf(id)>-1){msg=FX_GUIDE[i][1];break}
+  if(!msg&&FX[id].cat==='Data & Info')msg=FX_GUIDE[0][1];
+  if(!msg&&FX[id].cat==='Maps')msg=FX_GUIDE[3][1];
+  el.innerHTML=msg;
+  el.className='fxGuide'+(msg?' show':'');
+}
+/* rotating example words while the box is empty */
+function applyExample(){
+  var w=EXAMPLES[exIdx%EXAMPLES.length];
+  $('simpleWord').placeholder='e.g. '+w;
+  if(!simpleTouched&&currentView==='home'&&simpleStep===1){
+    cur().text=w;$('mainText').value=w;renderScenes();
+  }
+}
+function startExamples(){
+  stopExamples();applyExample();
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  exTimer=setInterval(function(){
+    if(simpleTouched||currentView!=='home'||simpleStep!==1)return;
+    exIdx++;applyExample();
+  },3400);
+}
+function stopExamples(){if(exTimer)clearInterval(exTimer);exTimer=null}
+function markWordsSet(){simpleTouched=true;stopExamples()}
+function syncSimpleWord(){
+  if(!simpleTouched)return;
+  var inp=$('simpleWord');
+  if(document.activeElement!==inp)inp.value=cur().text;
+}
+/* steps */
+function goStep(n,noScroll){
+  simpleStep=n;
+  document.body.dataset.step=n;
+  [1,2,3].forEach(function(i){
+    $('step'+i).hidden=i!==n;
+    document.querySelector('[data-dot="'+i+'"]').classList.toggle('on',i===n);
+  });
+  $('homeBelow').hidden=n!==1;
+  var wrap=$('canvasWrap');
+  if(n===3)$('simpleSlot3').appendChild(wrap);
+  else if(n===1)$('simpleSlot1').appendChild(wrap);
+  if(n===2){
+    $('step2Word').textContent=cur().text.trim()||EXAMPLES[exIdx%EXAMPLES.length];
+    refreshStylePreviews();markStyleSel();
+  }
+  if(n===3){updateSummary();syncSimpleOptions()}
+  if(n===1&&!simpleTouched)startExamples();
+  updateSimpleBar();
+  if(!noScroll)window.scrollTo({top:0,behavior:'auto'});
+}
+function updateSimpleBar(){
+  var bar=$('simpleBar');if(!bar)return;
+  var show=currentView==='home'&&(simpleStep>1||toolInView);
+  bar.hidden=!show;
+  var primary=$('barPrimary'),back=$('barBack');
+  primary.textContent=simpleStep===3?'Download video ↓':'Continue →';
+  back.hidden=simpleStep===1;
+  back.textContent=simpleStep===2?'← Edit words':'← Change style';
+}
+function syncModeToggle(){
+  $('modeAdvanced').setAttribute('aria-pressed',currentView==='editor'?'true':'false');
+  $('modeSimple').setAttribute('aria-pressed',currentView==='home'?'true':'false');
+}
+function setMode(m){
+  try{localStorage.setItem('ta-mode',m)}catch(e){}
+  if(m==='advanced')showView('editor');
+  else{showView('home');goStep(1)}
+  syncModeToggle();
+}
+/* curated style cards, previewed with the user's own words */
+function drawUserThumb(cv,effectId,t,elapsed){
+  var c=cv.getContext('2d');
+  var scene={text:cur().text||'WORD',sub:cur().sub,effect:effectId,
+    duration:cur().duration,speed:cur().speed};
+  var idx=EFFECTS.findIndex(function(e){return e.id===effectId});
+  var saved=S.colors,savedScale=S.textScale;
+  var paperFx={crumple:1,tear:1,scrapbook:1,polaroid:1,magazine:1,map:1,commentMatch:1};
+  S.colors=Object.assign({},paperFx[effectId]?FX_PALETTES[0]
+    :FX_PALETTES[Math.abs(idx)%FX_PALETTES.length]);
+  S.textScale=1;
+  try{drawScene(c,cv.width,cv.height,scene,t,elapsed,{thumb:true})}
+  finally{S.colors=saved;S.textScale=savedScale}
+}
+function animateUserPreview(cv,effectId,phase){
+  var start=performance.now(),last=0,running=true;
+  function tick(now){
+    if(!running)return;
+    if(now-last>66&&!S.exporting){
+      last=now;
+      var elapsed=((now-start)/1000+phase)%6;
+      drawUserThumb(cv,effectId,elapsed/6,elapsed);
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  return function(){running=false};
+}
+var styleAnims={};
+function buildStyleGrid(){
+  var g=$('styleGrid');g.innerHTML='';
+  SIMPLE_STYLES.forEach(function(item,idx){
+    var b=document.createElement('button');
+    b.type='button';b.className='styleCard';b.dataset.fx=item[0];
+    b.setAttribute('aria-label','Pick style '+item[1]);
+    var thumb=document.createElement('span');thumb.className='thumb';
+    var cv=document.createElement('canvas');cv.width=360;cv.height=450;
+    var picked=document.createElement('span');picked.className='picked';
+    picked.textContent='✓ Picked';
+    thumb.appendChild(cv);thumb.appendChild(picked);
+    var h=document.createElement('h3');h.textContent=item[1];
+    var p=document.createElement('p');p.textContent=item[2];
+    b.appendChild(thumb);b.appendChild(h);b.appendChild(p);
+    b.onclick=function(){applyEffect(item[0]);markStyleSel()};
+    g.appendChild(b);
+    drawUserThumb(cv,item[0],.68,4.1);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          var id=item[0];
+          if(en.isIntersecting&&simpleStep===2&&currentView==='home'){
+            if(!styleAnims[id])styleAnims[id]=animateUserPreview(cv,id,2.6+idx*.6);
+          }else if(styleAnims[id]){
+            styleAnims[id]();delete styleAnims[id];
+            drawUserThumb(cv,id,.68,4.1);
+          }
+        });
+      },{threshold:.2}).observe(cv);
+    }
+  });
+  markStyleSel();
+}
+function refreshStylePreviews(){
+  document.querySelectorAll('#styleGrid .styleCard').forEach(function(card){
+    drawUserThumb(card.querySelector('canvas'),card.dataset.fx,.68,4.1);
+  });
+}
+function markStyleSel(){
+  document.querySelectorAll('#styleGrid .styleCard').forEach(function(card){
+    card.classList.toggle('sel',card.dataset.fx===cur().effect);
+  });
+}
+/* step 3 summary + options */
+function updateSummary(){
+  var el=$('dlSummary');if(!el)return;
+  var shape=S.aspect==='9:16'?'Tall 9:16 · TikTok & Reels'
+    :S.aspect==='1:1'?'Square 1:1 · Feed posts':'Wide 16:9 · YouTube';
+  var fmt=$('formatSel').value;
+  var items=[FX[cur().effect].name,shape,
+    S.quality+'p · '+(S.quality===720?'fast':'sharp'),
+    fmt==='auto'?'Auto file type':fmt.toUpperCase(),
+    S.soundOn?'Paper-flip sound on':'Sound off',
+    'Free · no watermark'];
+  if(S.scenes.length>1)items.push(S.scenes.length+' scenes');
+  el.innerHTML='';
+  items.forEach(function(t){
+    var sp=document.createElement('span');sp.textContent=t;el.appendChild(sp);
+  });
+}
+function syncSimpleOptions(){
+  document.querySelectorAll('#simpleAspectSeg button').forEach(function(b){
+    b.setAttribute('aria-pressed',b.dataset.aspect===S.aspect?'true':'false')});
+  $('simpleQuality').value=String(S.quality);
+  $('simpleFormat').value=$('formatSel').value;
+  $('simpleSound').checked=S.soundOn;
+}
+/* wire up */
+document.addEventListener('DOMContentLoaded',function(){
+  buildStyleGrid();
+  /* file-type options mirror the editor's */
+  $('simpleFormat').innerHTML=$('formatSel').innerHTML;
+  $('simpleFormat').value=$('formatSel').value;
+
+  var inp=$('simpleWord');
+  inp.addEventListener('input',function(){
+    if(this.value.trim()){
+      simpleTouched=true;stopExamples();cur().text=this.value;
+    }else{
+      simpleTouched=false;
+      cur().text=EXAMPLES[exIdx%EXAMPLES.length];
+      startExamples();
+    }
+    $('mainText').value=cur().text;
+    renderScenes();checkReadability();
+  });
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter')$('barPrimary').click();
+  });
+  $('mainText').addEventListener('input',function(){
+    if(this.value.trim()){simpleTouched=true;stopExamples()}
+    if(document.activeElement!==inp)inp.value=this.value;
+  });
+
+  $('barPrimary').onclick=function(){
+    if(simpleStep===1){
+      if(!simpleTouched){
+        inp.value=cur().text;simpleTouched=true;stopExamples();
+      }
+      if(!cur().text.trim()){inp.focus();return}
+      ensureAudio();goStep(2);
+    }else if(simpleStep===2){
+      goStep(3);
+    }else{
+      exportVideo();
+    }
+  };
+  $('barBack').onclick=function(){goStep(simpleStep===3?2:1)};
+  $('editWordsBtn').onclick=function(){goStep(1);inp.focus()};
+  $('seeAllBtn').onclick=function(){
+    studioReturnSimple=true;
+    $('studioBack').textContent='← Back to popular styles';
+    showView('studio');
+  };
+  $('studioBack').onclick=function(){
+    if(studioReturnSimple){
+      studioReturnSimple=false;
+      showView('home');goStep(2);
+    }else{
+      showView('home');goStep(1);
+    }
+  };
+
+  document.querySelectorAll('#simpleAspectSeg button').forEach(function(b){
+    b.onclick=function(){
+      S.aspect=b.dataset.aspect;applyCanvasSize();
+      syncSimpleOptions();updateSummary();
+    };
+  });
+  $('simpleQuality').onchange=function(){
+    S.quality=parseInt(this.value,10);
+    $('qualitySel').value=this.value;
+    applyCanvasSize();updateSummary();
+  };
+  $('simpleFormat').onchange=function(){
+    $('formatSel').value=this.value;updateSummary();
+  };
+  $('simpleSound').onchange=function(){
+    S.soundOn=this.checked;$('soundChk').checked=this.checked;
+    if(this.checked){ensureAudio();playSound('sample',null,cur().speed)}
+    updateSummary();
+  };
+  $('simplePngBtn').onclick=exportPng;
+  $('simpleCancelBtn').onclick=function(){exportCancel=true};
+  $('simpleAdvancedBtn').onclick=function(){setMode('advanced')};
+  $('advancedLink').onclick=function(){setMode('advanced')};
+  $('startAgainBtn').onclick=function(){
+    S.scenes=[mkScene(EXAMPLES[0],'',cur().effect,6,1)];
+    S.sel=0;S.playhead=0;S.playing=true;
+    simpleTouched=false;exIdx=0;inp.value='';
+    syncEditor();renderScenes();markFxSel();updateChip();
+    setStatus('');
+    goStep(1);startExamples();
+  };
+
+  $('modeSimple').onclick=function(){setMode('simple')};
+  $('modeAdvanced').onclick=function(){setMode('advanced')};
+  $('editorSimpleBtn').onclick=function(){setMode('simple')};
+  $('logoBtn').onclick=function(){showView('home');goStep(1)};
+  document.querySelectorAll('[data-simple-start]').forEach(function(b){
+    b.addEventListener('click',function(){setMode('simple')});
+  });
+  $('editorBarDownload').onclick=exportVideo;
+  $('editorBarPng').onclick=exportPng;
+
+  /* hide the Continue bar once the tool scrolls away on step 1 */
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      toolInView=entries[0].isIntersecting;
+      updateSimpleBar();
+    },{threshold:.08}).observe($('simpleTool'));
+  }
+
+  /* first run: simple mode, unless this device chose Advanced before */
+  var pref='simple';
+  try{pref=localStorage.getItem('ta-mode')==='advanced'?'advanced':'simple'}catch(e){}
+  if(pref==='advanced'&&!simpleTouched)showView('editor');
+  else{showView('home');goStep(1,true)}
+  syncModeToggle();updateSimpleBar();fxGuideUpdate();
+  if(!simpleTouched&&currentView==='home')startExamples();
+});
 </script>
 </body>
 </html>
